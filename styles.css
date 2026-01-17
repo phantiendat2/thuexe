@@ -1,0 +1,486 @@
+/* ==================================== */
+/* 1. GLOBAL STYLES (FONT CƠ BẢN 1.2rem - GIỮ NGUYÊN) */
+/* ==================================== */
+body {
+    font-family: Arial, sans-serif;
+    /* Font chính: 1.2rem */
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: #333;
+    padding-top: 80px;
+}
+
+/* Đảm bảo các đoạn văn bản (p) sử dụng kích thước này một cách nhất quán */
+p {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+/* Phần quote/chú thích */
+blockquote {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    padding: 20px;
+    border-left: 4px solid #ffc107;
+    background-color: #fff9e6;
+    margin: 25px 0;
+}
+
+a {
+    text-decoration: none;
+    color: #007bff;
+}
+
+a:hover {
+    color: #0056b3;
+}
+
+/* ĐIỀU CHỈNH CỠ CHỮ TIÊU ĐỀ (CÂN ĐỐI VỚI NỘI DUNG 1.2rem) */
+h1 {
+    font-size: 3.0rem;
+}
+
+h2 {
+    font-size: 2.5rem;
+}
+
+h3 {
+    font-size: 1.8rem;
+}
+
+h4 {
+    font-size: 1.5rem;
+}
+
+h5 {
+    font-size: 1.3rem;
+}
+
+h6 {
+    font-size: 1.1rem;
+}
+
+.section-title {
+    font-weight: 700;
+    color: #333;
+    position: relative;
+    padding-bottom: 5px;
+    margin-bottom: 25px;
+}
+
+/* ==================================== */
+/* 2. HEADER & NAVIGATION */
+/* ==================================== */
+.main-header {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    z-index: 1030;
+}
+
+.main-nav .nav-link {
+    font-weight: 600;
+    color: #333 !important;
+    padding: 10px 15px;
+    font-size: 1.1rem;
+}
+
+.main-nav .nav-link.active {
+    color: #ffc107 !important;
+    border-bottom: 3px solid #ffc107;
+}
+
+.logo img {
+    height: 58px !important;
+}
+
+/* ==================================== */
+/* 3. HERO SECTION */
+/* ==================================== */
+.hero-section {
+    background: url('images/background.jpg') no-repeat center center;
+    background-size: cover;
+    height: 95vh;
+    display: flex;
+    align-items: center;
+    color: white;
+    position: relative;
+    text-align: center;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.hero-content {
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: 4.5rem;
+    font-weight: 900;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.hero-section .lead {
+    font-size: 1.8rem !important;
+    font-weight: 400;
+}
+
+/* ==================================== */
+/* 4. FEATURE BOXES */
+/* ==================================== */
+.feature-box {
+    padding: 30px;
+    border-radius: 10px;
+    background-color: #f8f9fa;
+    transition: transform 0.3s, box-shadow 0.3s;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 300px;
+}
+
+.feature-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+.feature-box i {
+    font-size: 3.5rem;
+    color: #ffc107;
+    margin-bottom: 15px;
+}
+
+/* ==================================== */
+/* 5. PRODUCT CARDS (ĐÃ CẬP NHẬT CHO CĂN CHỈNH FLEXBOX) */
+/* ==================================== */
+
+/* 1. Đảm bảo cột cha là flex container để thẻ con có thể dùng h-100 */
+/* Class d-flex đã được thêm vào col trong HTML */
+.row.products-list>.col {
+    display: flex;
+}
+
+.product-card {
+    /* Các class d-flex flex-column h-100 đã được thêm vào HTML */
+    border: 1px solid #e9ecef;
+    /* Thay thế border #ddd cũ */
+    border-radius: 10px;
+    /* Giữ lại bo góc */
+    overflow: hidden;
+    transition: box-shadow 0.3s, transform 0.3s;
+    text-align: center;
+    flex-grow: 1;
+    /* Thẻ phải co giãn hết chiều cao của cột */
+}
+
+.product-card:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transform: translateY(-3px);
+    /* Hiệu ứng nhẹ */
+}
+
+/* Khu vực Hình ảnh (Sử dụng cấu trúc mới <a class="product-card-img">) */
+.product-card-img {
+    height: 180px;
+    /* Cố định chiều cao khu vực ảnh để ảnh không làm lệch thẻ */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    /* Giảm padding ảnh */
+}
+
+.product-card-img img {
+    max-height: 100%;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Khu vực Nội dung (Card Body) */
+.product-card .card-body {
+    /* Đã dùng flex-grow-1 trong HTML để co giãn tối đa và đẩy nội dung còn lại xuống dưới */
+    padding: 1rem 1rem 0;
+}
+
+/* Tăng cỡ chữ GIÁ THUÊ/NGÀY (chữ vàng) */
+/* Thẻ này đã dùng class mt-auto trong HTML để bị đẩy xuống sát nút */
+.product-card .card-text.text-warning {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffc107 !important;
+    margin-top: 5px;
+    /* Giữ khoảng cách với tên xe */
+    margin-bottom: 1rem !important;
+    /* Tạo khoảng cách với footer/nút */
+}
+
+/* Khu vực Nút (Card Footer) */
+.product-card .card-footer {
+    padding: 15px !important;
+    border-top: none;
+    /* Bỏ border trên cùng của footer */
+    background-color: transparent;
+}
+
+/* ==================================== */
+/* 6. BLOG CARDS (NGÀY THÁNG VÀ ĐỌC THÊM) */
+/* ==================================== */
+.blog-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    min-height: 500px;
+}
+
+.blog-card:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.blog-card-content {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-card-content .card-title {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Tăng cỡ chữ NGÀY THÁNG */
+.blog-card-content .date {
+    font-size: 1.1rem;
+    color: #6c757d;
+    margin-bottom: 10px;
+}
+
+/* Quy tắc mới: Điều chỉnh link "Đọc thêm" */
+.blog-card-content a {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #ffc107;
+    margin-top: 5px;
+    display: inline-block;
+}
+
+
+/* Giới hạn số dòng của đoạn mô tả để cân đối chiều cao */
+.blog-card-content .card-text:nth-child(3) {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: auto;
+    margin-bottom: 1rem;
+}
+
+.blog-card img {
+    height: 250px;
+    object-fit: cover;
+}
+
+/* ==================================== */
+/* 7. COUNTER SECTION */
+/* ==================================== */
+.counter-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/counter-bg.jpg') no-repeat center center;
+    background-size: cover;
+    color: white;
+}
+
+.counter-item h3 {
+    font-size: 4rem;
+    font-weight: 900;
+    color: #ffc107;
+}
+
+.counter-item p {
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+/* ==================================== */
+/* 8. PAGE BANNER */
+/* ==================================== */
+.page-banner {
+    background: linear-gradient(rgba(240, 240, 240, 0.9), rgba(230, 230, 230, 0.9)), url('images/page-banner-bg.jpg') no-repeat center center;
+    background-size: cover;
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    text-align: center;
+    margin-top: -80px;
+}
+
+.page-banner .banner-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+}
+
+.page-banner .breadcrumb-text a {
+    color: #ffc107;
+    font-weight: 600;
+}
+
+.page-banner .breadcrumb-text {
+    font-size: 1.2rem;
+}
+
+.page-banner .breadcrumb-text span {
+    color: #333 !important;
+}
+
+/* ==================================== */
+/* 9. FOOTER (CHỈ ẢNH HƯỞNG ĐẾN KHỐI MÀU ĐEN DƯỚI CÙNG) */
+/* ==================================== */
+.main-footer {
+    /* Đã điều chỉnh nội dung Footer */
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+/* QUY TẮC MỚI: Điều chỉnh tiêu đề trong Footer */
+.main-footer h4 {
+    /* Giảm kích thước tiêu đề footer từ 1.5rem xuống 1.4rem */
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffc107;
+}
+
+
+.main-footer a {
+    color: #ccc;
+    font-size: 1.1rem;
+}
+
+.main-footer a:hover {
+    color: #ffc107;
+}
+
+/* Các chi tiết liên hệ (địa chỉ, SĐT, Email) */
+.main-footer i,
+.main-footer span {
+    font-size: 1.1rem;
+}
+
+/* ==================================== */
+/* 10. RESPONSIVE (MEDIA QUERIES) */
+/* ==================================== */
+@media (max-width: 992px) {
+    .blog-card {
+        min-height: 450px;
+    }
+
+    .feature-box {
+        min-height: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    h1 {
+        font-size: 2.8rem;
+    }
+
+    h2 {
+        font-size: 2.2rem;
+    }
+
+    .main-nav {
+        display: none;
+    }
+
+    .hero-title {
+        font-size: 4rem;
+    }
+
+    .hero-section .lead {
+        font-size: 1.5rem !important;
+    }
+
+    .page-banner {
+        height: 300px;
+        margin-top: 0;
+    }
+
+    .blog-card,
+    .feature-box,
+    .product-card {
+        min-height: auto;
+    }
+
+    .blog-card-content .card-text:nth-child(3) {
+        -webkit-line-clamp: unset;
+    }
+
+    /* Đảm bảo chữ nhỏ trên mobile cũng cân đối */
+    .product-card .card-text.text-warning,
+    .blog-card-content .date,
+    .main-footer,
+    .blog-card-content a {
+        font-size: 1.1rem;
+    }
+
+    /* Tiêu đề footer trên mobile */
+    .main-footer h4 {
+        font-size: 1.3rem;
+    }
+}
+
+/* Đảm bảo thẻ luôn chia chiều cao chuẩn */
+.product-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Card body co giãn hết phần trống */
+.product-card .card-body {
+    flex-grow: 1;
+}
+
+/* Footer chứa nút luôn nằm sát đáy thẻ */
+.product-card .card-footer {
+    margin-top: auto;
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    /* chỉnh độ cao theo ý bạn */
+    object-fit: contain;
+    padding: 10px;
+}
+
+.product-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card .card-body {
+    flex-grow: 1;
+    text-align: center;
+}

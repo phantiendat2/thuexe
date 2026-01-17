@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Honda AirBlade - Chi Tiết Xe - T-BIKE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+         :root {
+            --primary-color: #FFC107;
+            --dark-color: #322F31;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--dark-color);
+            /* Font chữ cơ bản cho body, các thành phần khác sẽ kế thừa hoặc được định nghĩa cụ thể */
+            font-size: 1.2rem; 
+            line-height: 1.7;
+        }
+
+        /* Header */
+        .main-header {
+            background-color: #fff; /* Nền trắng */
+            border-bottom: 1px solid #eee; /* Đường viền dưới mỏng */
+            z-index: 1030; /* Đảm bảo header nằm trên */
+            position: sticky; /* Dính khi cuộn */
+            top: 0; /* Dính ở top */
+        }
+
+        .logo img {
+            height: 58px !important; /* Chiều cao logo lớn hơn */
+        }
+
+        .main-nav .nav-link {
+            font-weight: 600; /* Chữ đậm */
+            color: #333 !important; /* Màu chữ xám đậm */
+            padding: 10px 15px; /* Đệm cho mỗi liên kết */
+            font-size: 1.1rem; /* Kích thước chữ cho nav link */
+            transition: color 0.3s; /* Hiệu ứng mượt mà khi đổi màu */
+            text-decoration: none; /* Bỏ gạch chân mặc định của link */
+        }
+
+        .main-nav .nav-link:hover {
+            color: var(--primary-color) !important; /* Màu vàng khi hover */
+        }
+
+        .main-nav .nav-link.active {
+            color: #ffc107 !important; /* Màu vàng cho mục đang active */
+            border-bottom: 3px solid #ffc107; /* Đường viền dưới cho mục đang active */
+        }
+
+        /* Banner */
+        .page-banner {
+            background: linear-gradient(135deg, var(--light-bg) 0%, #fff 100%);
+            padding: 4rem 0 2rem;
+            margin-top: 76px; /* Điều chỉnh để không bị header che mất */
+            text-align: center;
+        }
+
+        .banner-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .breadcrumb-text {
+            font-size: 0.95rem; /* Có thể giữ nhỏ hơn chút để phân biệt */
+        }
+
+        .breadcrumb-text a {
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb-text a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Product Section */
+        .product-image-container {
+            background: var(--light-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+
+        .product-image-large {
+            max-width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+        }
+
+        .product-info h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            font-weight: 800;
+            margin: 1.5rem 0;
+        }
+
+        .product-price small {
+            font-size: 1.2rem; /* Đồng bộ với body font-size */
+            color: #666;
+            font-weight: 400;
+        }
+        
+        .product-description,
+        .tab-content p { /* Áp dụng cho cả phần mô tả chính và nội dung tabs */
+            color: #666;
+            font-size: 1.2rem; /* Đồng bộ với body font-size */
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        /* Specs List */
+        .specs-title {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .spec-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .spec-list li,
+        .tab-content ul li { /* Áp dụng cho cả danh sách thông số và danh sách trong tabs */
+            font-size: 1.2rem; /* Đồng bộ với body font-size */
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .spec-list li:last-child {
+            border-bottom: none;
+        }
+
+        .spec-list i {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            width: 30px;
+            text-align: center;
+        }
+
+        /* Button */
+        .btn-rent {
+            background: var(--primary-color);
+            color: var(--dark-color);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem; /* Kích thước nút hơi nhỏ hơn nội dung chính để dễ nhìn */
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-rent:hover {
+            background: #ffb300;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 193, 7, 0.4);
+            color: var(--dark-color);
+        }
+
+        /* Guarantee Badge */
+        .guarantee-badge {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem; /* Đồng bộ với nút, dễ đọc */
+        }
+
+        /* Tabs */
+        .nav-tabs {
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .nav-tabs .nav-link {
+            color: #666;
+            font-weight: 600;
+            border: none;
+            padding: 1rem 1.5rem;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            background: transparent;
+        }
+
+        .tab-content {
+            padding: 2rem;
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+        }
+
+        /* Related Products */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+
+        .related-product-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            height: 100%;
+            background: #fff;
+        }
+
+        .related-product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+            border-color: var(--primary-color);
+        }
+
+        .related-product-card img {
+            height: 180px;
+            width: 100%;
+            object-fit: contain;
+            padding: 1.5rem;
+            background: var(--light-bg);
+        }
+
+        .related-product-card .card-body {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .related-product-card h6 {
+            font-weight: 700;
+            font-size: 1.1rem; /* Kích thước tên xe */
+            margin-bottom: 0.5rem;
+        }
+
+        .related-product-card .card-text {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.2rem; /* Kích thước giá xe */
+            margin-bottom: 0.75rem;
+        }
+
+        .related-product-card a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .view-detail-link {
+            color: #007bff;
+            font-size: 1.1rem; /* Tăng kích thước link xem chi tiết */
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .view-detail-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        .main-footer {
+            background: #1a1a1a;
+            color: #ccc;
+        }
+        
+        .main-footer p,
+        .main-footer ul li,
+        .main-footer a,
+        .main-footer i,
+        .main-footer span { 
+            font-size: 1.1rem !important; /* Đồng bộ font size cho toàn bộ nội dung footer */
+            line-height: 1.8;
+        }
+
+        .main-footer h4 {
+            color: var(--primary-color);
+            font-size: 1.4rem; /* Kích thước tiêu đề footer */
+            font-weight: 700;
+        }
+
+        .main-footer a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .main-footer a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-nav {
+                display: none; /* Ẩn nav chính trên mobile, cần hamburger menu nếu có */
+            }
+
+            .banner-title {
+                font-size: 1.8rem;
+            }
+
+            .product-price {
+                font-size: 2rem;
+            }
+
+            .product-info h1 {
+                font-size: 1.5rem;
+            }
+            /* Đảm bảo nội dung các thẻ vẫn dễ đọc trên mobile */
+            .related-product-card h6,
+            .related-product-card .card-text,
+            .view-detail-link {
+                font-size: 1rem; /* Giảm nhẹ font size trên mobile nếu cần */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header fixed-top bg-white">
+        <div class="container d-flex justify-content-between align-items-center py-3">
+            <div class="logo">
+                <img src="images/logo.png" alt="T-BIKE Logo">
+            </div>
+            <nav class="main-nav">
+                <ul class="nav">
+                    <li class="nav-item"><a class="nav-link text-secondary" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-bold" href="thue-xe-may.html">Thuê xe máy</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" href="gioi-thieu.html">Giới thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" href="bang-gia.html">Bảng giá</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" href="lien-he.html">Liên hệ</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" href="blog.html">Blog</a></li>
+                    <li class="nav-item ms-3">
+                        <a href="#" class="text-secondary"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" class="text-secondary ms-2"><i class="fab fa-instagram fa-lg"></i></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <div class="page-banner">
+        <div class="banner-content">
+            <h1 class="banner-title">Chi Tiết Xe</h1>
+            <div class="breadcrumb-text">
+                <a href="index.html">Trang chủ</a> 
+                <span class="text-muted">/</span> 
+                <a href="thue-xe-may.html">Thuê xe máy</a>
+                <span class="text-muted">/</span> 
+                <span class="fw-bold">Honda AirBlade</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail -->
+    <main class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Product Image -->
+                <div class="col-lg-6">
+                    <div class="product-image-container">
+                        <img src="images/airblade.png" alt="Honda SH" class="product-image-large">
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="col-lg-6">
+                    <div class="product-info">
+                        <h1>Honda AirBlade</h1>
+                        <p class="product-description">
+                            
+                            Mẫu xe tay ga thể thao, trẻ trung, được trang bị động cơ eSP tiết kiệm nhiên liệu, cốp rộng rãi, phù hợp di chuyển hàng ngày và các chuyến đi ngắn.             
+                        </p>
+                        
+                        <div class="product-price">
+                            200.000 ₫ <small>/ Ngày</small>
+                        </div>
+
+                        <h4 class="specs-title">Thông số kỹ thuật nổi bật:</h4>
+                        <ul class="spec-list">
+                            <li>
+                                <i class="fas fa-motorcycle"></i>
+                                <span><strong>Loại động cơ:</strong> eSP 4 kỳ, làm mát bằng dung dịch</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span><strong>Dung tích:</strong> 125cc</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-gas-pump"></i>
+                                <span><strong>Tiêu thụ nhiên liệu:</strong> Tiết kiệm (PGM-FI)  </span>
+                            </li>
+                            <li>
+                                <i class="fas fa-lock"></i>
+                                <span><strong>Tiện ích:</strong> Cốp lớn, phanh Combi Brake </span>
+                            </li>
+                            <li>
+                                <i class="fas fa-map-marked-alt"></i>
+                                <span><strong>Phù hợp:</strong> Nội thành và đường ngắn </span>
+                            </li>
+                        </ul>
+
+                        <a href="lien-he.html" class="btn btn-rent mt-4">
+                            <i class="fas fa-motorcycle"></i>
+                            ĐẶT THUÊ XE NGAY
+                        </a>
+
+                        <div class="guarantee-badge">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Cam kết xe đời mới (từ 2020 trở lên) và bảo dưỡng định kỳ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs Section -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <ul class="nav nav-tabs" id="productTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="desc-tab" data-bs-toggle="tab" data-bs-target="#desc" type="button" role="tab">
+                                Chi Tiết Xe
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="policy-tab" data-bs-toggle="tab" data-bs-target="#policy" type="button" role="tab">
+                                Quy Định Thuê
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="productTabsContent">
+                        <div class="tab-pane fade show active" id="desc" role="tabpanel">
+                            <p>Honda AirBlade 125cc là một trong những lựa chọn hàng đầu cho khách du lịch và người dân địa phương khi cần một phương tiện di chuyển linh hoạt và đáng tin cậy. Với thiết kế hiện đại, động cơ mạnh mẽ nhưng tiết kiệm xăng, AirBlade là người bạn đồng hành lý tưởng cho cả việc đi lại trong nội thành lẫn những chuyến khám phá các vùng lân cận.</p>
+                            <ul>
+                                <li>Xe đời mới (từ 2020 trở lên)</li>
+                                <li>Động cơ PGM-FI tiết kiệm nhiên liệu</li>
+                                <li>Hệ thống phanh kết hợp (Combi Brake) an toàn</li>
+                                <li>Hỗ trợ giao nhận xe tận nơi theo yêu cầu</li>
+                            </ul>
+                            <p>Tất cả xe AirBlade của T-BIKE đều được kiểm tra kỹ lưỡng trước khi giao, đảm bảo an toàn tuyệt đối cho hành trình của bạn.</p>
+                        </div>
+                        <div class="tab-pane fade" id="policy" role="tabpanel">
+                            <p>Để thuê xe Honda AirBlade, quý khách cần đáp ứng các điều kiện sau:</p>
+                            <ul>
+                                <li><strong>Giấy tờ:</strong> Cần có CMND/CCCD hoặc Hộ chiếu (bản gốc) và bằng lái xe máy A1/A2.</li>
+                                <li><strong>Thủ tục:</strong> Ký hợp đồng thuê xe đơn giản, rõ ràng.</li>
+                                <li><strong>Đặt cọc:</strong> Đặt cọc một khoản tiền theo quy định hoặc để lại CMND/CCCD, tùy theo thỏa thuận.</li>
+                                <li><strong>Thời gian thuê:</strong> Tính theo 24 giờ/ngày. Hỗ trợ giao/nhận xe tại nhiều địa điểm.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Products -->
+            <div class="mt-5 pt-4">
+                <h3 class="section-title">Các Dòng Xe Tương Tự Khác</h3>
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+                    <div class="col">
+                        <div class="related-product-card">
+                            <a href="chi-tiet-sh.html">
+                                <img src="images/sh.png" alt="Honda SH">
+                                <div class="card-body">
+                                    <h6>Honda SH</h6>
+                                    <p class="card-text">350.000 ₫ / Ngày</p>
+                                    <span class="view-detail-link">Xem chi tiết →</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="related-product-card">
+                            <a href="chi-tiet-pcx.html">
+                                <img src="images/PCX.png" alt="Honda PCX">
+                                <div class="card-body">
+                                    <h6>Honda PCX</h6>
+                                    <p class="card-text">250.000 ₫ / Ngày</p>
+                                    <span class="view-detail-link">Xem chi tiết →</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="related-product-card">
+                            <a href="chi-tiet-vespa.html">
+                                <img src="images/Vespa.png" alt="Vespa">
+                                <div class="card-body">
+                                    <h6>Vespa</h6>
+                                    <p class="card-text">300.000 ₫ / Ngày</p>
+                                    <span class="view-detail-link">Xem chi tiết →</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="related-product-card">
+                            <a href="chi-tiet-nvx.html">
+                                <img src="images/NVX.png" alt="Yamaha NVX">
+                                <div class="card-body">
+                                    <h6>Yamaha NVX</h6>
+                                    <p class="card-text">220.000 ₫ / Ngày</p>
+                                    <span class="view-detail-link">Xem chi tiết →</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer pt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4 class="mb-3">LIÊN HỆ</h4>
+                    <p style="font-size: 0.9rem;">Cho Thuê Xe là dịch vụ cho thuê xe máy tự lái chuyên nghiệp tại Việt Nam.</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt fa-fw me-2"></i> Địa chỉ: 188 Lê Duẩn, TP Vinh, Nghệ An</li>
+                        <li class="mb-2"><i class="fas fa-phone-alt fa-fw me-2"></i> SĐT: 0987.888.666</li>
+                        <li class="mb-2"><i class="fas fa-envelope fa-fw me-2"></i> Email: t-bike@gmail.com</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h4 class="mb-3">VỀ CHÚNG TÔI</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="bang-gia.html">Bảng giá</a></li>
+                        <li class="mb-2"><a href="gioi-thieu.html">Giới thiệu</a></li>
+                        <li class="mb-2"><a href="lien-he.html">Liên hệ</a></li>
+                        <li class="mb-2"><a href="index.html">Trang chủ</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h4 class="mb-3">CAM KẾT</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">Xe sạch, thoáng mát</li>
+                        <li class="mb-2">Lái xe an toàn, cẩn thận</li>
+                        <li class="mb-2">Không lái xe khi đã uống bia, rượu</li>
+                        <li class="mb-2">Nhiệt tình, chu đáo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="bg-dark border-top border-secondary py-3 mt-4">
+            <div class="container text-center">
+                <p class="mb-0" style="font-size: 0.85rem;">Copyright 2022 © Cho thuê xe Nghệ An</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

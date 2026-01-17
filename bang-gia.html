@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Giá - T - BIKE</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .price-table th,
+        .price-table td {
+            vertical-align: middle;
+        }
+
+        .price-table th {
+            background-color: #ffc107;
+            color: #322F31;
+            font-weight: bold;
+        }
+
+        .price-row:nth-child(even) {
+            background-color: #f0f0f0;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header class="main-header fixed-top shadow-sm bg-white">
+        <div class="container d-flex justify-content-between align-items-center py-3">
+            <div class="logo">
+                <img src="images/logo.png" alt="T - BIKE Logo" style="height: 40px;">
+            </div>
+            <nav class="main-nav">
+                <ul class="nav">
+                    <li class="nav-item"><a class="nav-link text-secondary" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" href="thue-xe-may.html">Thuê xe máy</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" href="gioi-thieu.html">Giới thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-bold" href="bang-gia.html">Bảng giá</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" href="lien-he.html">Liên hệ</a></li>
+                    <li class="nav-item"><a class="nav-link text-secondary" href="blog.html">Blog</a></li>
+                    <li class="nav-item ms-3">
+                        <a href="#" class="text-secondary"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" class="text-secondary ms-2"><i class="fab fa-instagram fa-lg"></i></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div class="page-banner">
+        <div class="banner-content">
+            <h1 class="banner-title mb-3">Bảng Giá Thuê Xe</h1>
+            <div class="breadcrumb-text">
+                <a href="index.html">Trang chủ</a>
+                <span class="text-dark">/</span>
+                <span class="text-dark fw-bold">Bảng giá</span>
+            </div>
+        </div>
+    </div>
+    <main class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title mb-5">Giá Thuê Xe Máy Chi Tiết</h2>
+
+            <div class="table-responsive shadow-sm rounded">
+                <table class="table table-bordered text-center price-table">
+                    <thead>
+                        <tr>
+                            <th>Hình Ảnh</th>
+                            <th>Tên Xe</th>
+                            <th>Giá Thuê / Ngày</th>
+                            <th>Giá Thuê 3-7 Ngày</th>
+                            <th>Giá Thuê Trên 7 Ngày</th>
+                            <th>Ghi Chú</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="price-row">
+                            <td><img src="images/airblade.png" alt="AirBlade"
+                                    style="height: 80px; object-fit: contain;"></td>
+                            <td>Honda AirBlade 125cc</td>
+                            <td>200.000 ₫</td>
+                            <td>180.000 ₫</td>
+                            <td>160.000 ₫</td>
+                            <td>Xe tay ga tiện lợi</td>
+                        </tr>
+                        <tr class="price-row">
+                            <td><img src="images/sh.png" alt="Honda SH" style="height: 80px; object-fit: contain;"></td>
+                            <td>Honda SH</td>
+                            <td>350.000 ₫</td>
+                            <td>320.000 ₫</td>
+                            <td>290.000 ₫</td>
+                            <td>Xe tay ga cao cấp</td>
+                        </tr>
+                        <tr class="price-row">
+                            <td><img src="images/vision.png" alt="Vision" style="height: 80px; object-fit: contain;">
+                            </td>
+                            <td>Honda Vision</td>
+                            <td>150.000 ₫</td>
+                            <td>135.000 ₫</td>
+                            <td>120.000 ₫</td>
+                            <td>Xe tay ga tiết kiệm</td>
+                        </tr>
+                        <tr class="price-row">
+                            <td><img src="images/sirius.png" alt="Sirius" style="height: 80px; object-fit: contain;">
+                            </td>
+                            <td>Yamaha Sirius 110cc</td>
+                            <td>120.000 ₫</td>
+                            <td>100.000 ₫</td>
+                            <td>90.000 ₫</td>
+                            <td>Xe số, bền bỉ</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="alert alert-warning mt-5 text-center fw-bold" role="alert">
+                Giá thuê trên áp dụng cho khu vực TP Vinh, Nghệ An. Vui lòng liên hệ để có giá tốt nhất cho các chuyến
+                đi dài ngày!
+            </div>
+
+            <h3 class="mt-5 section-title">Thủ Tục Thuê Xe Đơn Giản</h3>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item bg-transparent">1. Chuẩn bị giấy tờ: CMND/CCCD hoặc Hộ chiếu và Bằng lái xe
+                    A1 trở lên.</li>
+                <li class="list-group-item bg-transparent">2. Đặt cọc: Đặt cọc từ 1,000,000 ₫ đến 5,000,000 ₫ tùy loại
+                    xe.</li>
+                <li class="list-group-item bg-transparent">3. Ký hợp đồng và nhận xe: Kiểm tra xe, ký hợp đồng và bắt
+                    đầu hành trình!</li>
+            </ul>
+
+        </div>
+    </main>
+    <footer class="main-footer bg-dark text-white pt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4 class="text-warning fw-bold mb-3">LIÊN HỆ</h4>
+                    <p style="font-size: 0.9rem;">Cho Thuê Xe là dịch vụ cho thuê xe máy tự lái chuyên nghiệp tại Việt
+                        Nam.</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt fa-fw me-2"></i> Địa chỉ: 188 Lê Duẩn, TP Vinh,
+                            Nghệ An</li>
+                        <li class="mb-2"><i class="fas fa-phone-alt fa-fw me-2"></i> SĐT: 0987.888.666</li>
+                        <li class="mb-2"><i class="fas fa-envelope fa-fw me-2"></i> Email: t-bike@gmail.com</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h4 class="text-warning fw-bold mb-3">VỀ CHÚNG TÔI</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="bang-gia.html" class="text-white text-decoration-none">Bảng giá</a>
+                        </li>
+                        <li class="mb-2"><a href="gioi-thieu.html" class="text-white text-decoration-none">Giới
+                                thiệu</a></li>
+                        <li class="mb-2"><a href="lien-he.html" class="text-white text-decoration-none">Liên hệ</a></li>
+                        <li class="mb-2"><a href="index.html" class="text-white text-decoration-none">Trang chủ</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h4 class="text-warning fw-bold mb-3">CAM KẾT</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">Xe sạch, thoáng mát</li>
+                        <li class="mb-2">Lái xe an toàn, cẩn thận</li>
+                        <li class="mb-2">Không lái xe khi đã uống bia, rượu</li>
+                        <li class="mb-2">Nhiệt tình, chu đáo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="bg-dark border-top border-secondary py-2 mt-4">
+            <div class="container text-center">
+                <p class="mb-0 text-white" style="font-size: 0.85rem;">Copyright 2022 © Cho thuê xe Nghệ An</p>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
